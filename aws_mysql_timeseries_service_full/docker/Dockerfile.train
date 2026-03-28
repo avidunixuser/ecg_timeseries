@@ -1,0 +1,9 @@
+FROM nvidia/cuda:12.1.0-cudnn8-runtime-ubuntu22.04
+ENV DEBIAN_FRONTEND=noninteractive
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-pip python3-venv git && rm -rf /var/lib/apt/lists/*
+COPY pyproject.toml requirements-train.txt ./
+COPY src ./src
+COPY scripts ./scripts
+RUN python3 -m pip install --upgrade pip && pip install -r requirements-train.txt && pip install -e .
+ENTRYPOINT ["python3", "scripts/train.py"]

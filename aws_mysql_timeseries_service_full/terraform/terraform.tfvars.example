@@ -1,0 +1,12 @@
+aws_region         = "us-west-2"
+name_prefix        = "ts-infer"
+vpc_id             = "vpc-xxxxxxxx"
+public_subnet_ids  = ["subnet-public-a", "subnet-public-b"]
+private_subnet_ids = ["subnet-private-a", "subnet-private-b"]
+container_port     = 8080
+desired_count      = 2
+cpu                = 1024
+memory             = 2048
+image_tag          = "latest"
+artifact_dir       = "/app/artifacts"
+model_threshold    = "0.5"
